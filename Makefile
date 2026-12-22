@@ -138,6 +138,13 @@ endif
 
 # LIBS := -ldl -lrt
 LIBS += -lm
+ifeq ($(OS), Windows_NT)
+  # sclLiberty.c calls PathMatchSpec from Shlwapi.dll and registers it via
+  # "#pragma comment(lib, "shlwapi.lib")", which only MSVC honors; GCC and
+  # Clang need the library named on the link line (see the comment in the
+  # source).
+  LIBS += -lshlwapi
+endif
 ifneq ($(OS), $(filter $(OS), FreeBSD OpenBSD NetBSD))
   LIBS += -ldl
 endif
